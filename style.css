@@ -39,6 +39,9 @@ img{max-width:100%;display:block}
   .nav .cta{margin-top:12px;text-align:center}
 }
 
+/* 준비중 표시 */
+.soon-tag{font-size:.72rem;color:var(--brown);border:1px solid var(--gold);padding:1px 6px;margin-left:4px;vertical-align:middle}
+
 /* 버튼 */
 .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.98rem;padding:14px 26px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);transition:background .18s,border-color .18s}
 .btn:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
