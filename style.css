@@ -169,6 +169,12 @@ img{max-width:100%;display:block}
 .quotes{list-style:none;padding:0;margin:16px 0;max-width:66ch}
 .quotes li{padding:10px 0 10px 16px;border-left:2px solid var(--line);margin:8px 0;color:var(--ink)}
 
+/* 문의 이메일 */
+.email-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.email-label{font-size:.85rem;color:var(--muted)}
+.email{font-weight:600;font-size:1.05rem;word-break:break-all}
+.small-btn{padding:6px 12px;font-size:.85rem}
+
 /* 문의 */
 .contact{background:var(--sand)}
 .contact .box{border:1px solid var(--line);background:var(--paper);padding:28px;max-width:640px}

@@ -209,8 +209,16 @@
         <li>교육 목적이나 고민 (번아웃, 팀빌딩, 리더십 등)</li>
         <li>대면 또는 비대면</li>
       </ul>
-      <p class="small muted">문의 창구(이메일)는 준비 중입니다. 그 전까지는 인스타그램 메시지로 보내 주세요.</p>
-      <a class="btn" href="https://www.instagram.com/mentalcareclass_yoonah" target="_blank" rel="noopener">인스타그램으로 문의하기</a>
+      <div class="email-row">
+        <span class="email-label">문의 이메일</span>
+        <span class="email" id="email-text">mentalcareclassyoonah@gmail.com</span>
+        <button class="btn ghost small-btn" type="button" id="copy-email">주소 복사</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="mailto:mentalcareclassyoonah@gmail.com?subject=%5B%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98%5D%20%EA%B8%B0%EA%B4%80%EB%AA%85%20%2F%20%EB%8C%80%EC%83%81%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95">이메일로 문의하기</a>
+        <a class="btn ghost" href="https://www.instagram.com/mentalcareclass_yoonah" target="_blank" rel="noopener">인스타그램 메시지</a>
+      </div>
+      <p class="small muted" style="margin-top:12px">확인 후 구성안과 견적으로 회신드립니다.</p>
     </div>
   </div>
 </section>
@@ -221,6 +229,7 @@
     <div>
       <p><b>마인드브레스컴퍼니</b> · 대표 박윤아 · 사업자등록번호 344-24-02277</p>
       <p>서울특별시 강남구 언주로93길 32, 2층 b55호(역삼동) · 0502-1949-0702</p>
+      <p>이메일 <a href="mailto:mentalcareclassyoonah@gmail.com">mentalcareclassyoonah@gmail.com</a></p>
       <p>© 2026 Mind Breath Company</p>
     </div>
     <div>
@@ -231,6 +240,7 @@
 </footer>
 
 <script>
+(function(){var c=document.getElementById("copy-email"),t=document.getElementById("email-text");if(!c||!t)return;c.addEventListener("click",function(){var v=t.textContent.trim();function done(){c.textContent="복사했습니다";setTimeout(function(){c.textContent="주소 복사";},1800);}function fb(){var r=document.createRange();r.selectNodeContents(t);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,fb);}else fb();});})();
 (function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
 </script>
 </body>
