@@ -169,6 +169,27 @@ img{max-width:100%;display:block}
 .quotes{list-style:none;padding:0;margin:16px 0;max-width:66ch}
 .quotes li{padding:10px 0 10px 16px;border-left:2px solid var(--line);margin:8px 0;color:var(--ink)}
 
+/* 문의 폼 */
+.contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.contact-grid>*{min-width:0}
+.inquiry{background:var(--paper);border:1px solid var(--line);padding:28px}
+.inquiry label{display:block;font-size:.92rem;font-weight:500;margin-top:14px}
+.inquiry label:first-of-type{margin-top:0}
+.inquiry .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:560px){.inquiry .f2{grid-template-columns:1fr}}
+.inquiry .f2 label{margin-top:14px}
+.inquiry input[type=text],.inquiry input[type=email],.inquiry input[type=tel],.inquiry select,.inquiry textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;margin-top:6px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+.inquiry textarea{resize:vertical;line-height:1.6}
+.inquiry input:focus,.inquiry select:focus,.inquiry textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.inquiry .req{font-size:.74rem;color:var(--brown);margin-left:4px;font-weight:600}
+.inquiry .agree{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:.9rem;margin-top:16px}
+.inquiry .agree input{margin-top:5px;accent-color:var(--gold)}
+.inquiry .agree a{color:var(--brown)}
+.inquiry .hp{position:absolute;left:-9999px;opacity:0}
+.form-msg{font-size:.92rem;color:var(--brown);align-self:center}
+.contact-aside h3{font-size:1.05rem;margin-bottom:12px}
+
 /* 문의 이메일 */
 .email-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
 .email-label{font-size:.85rem;color:var(--muted)}
