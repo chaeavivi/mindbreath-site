@@ -14,7 +14,7 @@
  * 코드를 고친 뒤에는 배포 → 배포 관리 → 새 버전으로 다시 배포해야 반영됩니다.
  */
 
-var NOTIFY_TO = 'mentalcareclassyoonah@gmail.com';   // 문의 알림을 받을 메일
+var NOTIFY_TO = 'mentalcareclassyoonah@gmail.com, colorbrandlab@gmail.com';   // 문의 알림을 받을 메일 (쉼표로 여러 개)
 var NOTIFY_CC = '';                                   // 참조 메일 (없으면 빈칸)
 var SHEET_NAME = 'Sheet1';
 
