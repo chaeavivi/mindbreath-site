@@ -27,3 +27,14 @@ npx -y serve -l 5510 .
 
 1. github.com에서 저장소를 만들고(Public) 이 폴더를 푸시합니다.
 2. Settings → Pages → Deploy from a branch, main / (root).
+
+## 문의 폼 (앱스 스크립트)
+
+문의 폼은 `business.html` 맨 아래 스크립트의 `FORM_ENDPOINT`로 보냅니다.
+
+1. 구글 시트 "마인드브레스_문의접수"(드라이브 자료 폴더) → 확장 프로그램 → Apps Script
+2. `apps-script/Code.gs` 내용을 붙여 넣고 `NOTIFY_TO` 확인
+3. 배포 → 새 배포 → 웹 앱, 실행 사용자 "나", 액세스 "모든 사용자" → 권한 허용
+4. 웹 앱 URL을 `FORM_ENDPOINT`에 넣고 푸시
+
+`FORM_ENDPOINT`가 비어 있는 동안은 예전 사이트가 쓰던 Web3Forms 키로 강사 메일에 전달됩니다.

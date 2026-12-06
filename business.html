@@ -201,10 +201,7 @@
     <h2>기업·기관 교육 문의</h2>
     <p class="intro">기관과 대상, 인원과 시간, 교육 목적을 적어 보내 주시면 확인 후 맞춤 구성과 견적으로 회신드립니다. 기업·기관별로 이론, 실습, 참여형 비율을 직무 환경에 맞춰 설계합니다.</p>
     <div class="contact-grid">
-      <form class="inquiry" id="inquiry" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="5a940ec6-3a43-4dac-9f25-11ddcba27160">
-        <input type="hidden" name="subject" value="[마인드 브레스 컴퍼니] 교육 문의가 접수되었습니다">
-        <input type="hidden" name="from_name" value="마인드 브레스 컴퍼니 홈페이지">
+      <form class="inquiry" id="inquiry" method="POST" novalidate>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
         <div class="f2">
           <label for="q-name">담당자 이름 <span class="req">필수</span><input type="text" id="q-name" name="담당자" required autocomplete="name"></label>
@@ -272,14 +269,25 @@
 </footer>
 
 <script>
+// 문의 폼 전송처. 앱스 스크립트 웹 앱 URL(https://script.google.com/macros/s/…/exec)을 넣으면 구글 시트 저장 + 메일 알림.
+// 비어 있으면 예전 사이트가 쓰던 폼 전송 서비스로 보낸다.
+var FORM_ENDPOINT = "";
+var FALLBACK_ENDPOINT = "https://api.web3forms.com/submit";
+var FALLBACK_KEY = "5a940ec6-3a43-4dac-9f25-11ddcba27160";
 (function(){var f=document.getElementById("inquiry"),m=document.getElementById("form-msg"),s=document.getElementById("q-submit");if(!f)return;
 f.addEventListener("submit",function(e){e.preventDefault();
   if(!f.checkValidity()){m.textContent="필수 칸을 채워 주세요.";var bad=f.querySelector(":invalid");if(bad)bad.focus();return;}
   s.disabled=true;m.textContent="보내는 중…";
-  var data=Object.fromEntries(new FormData(f).entries());
-  fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
-  .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.success!==false,j:j};});})
-  .then(function(x){if(x.ok){f.reset();m.textContent="접수되었습니다. 확인 후 이메일로 회신드립니다.";}else{m.textContent="전송이 안 됐습니다. 이메일로 보내 주세요.";}})
+  var fd=new FormData(f),req;
+  if(FORM_ENDPOINT){
+    // 앱스 스크립트: form-urlencoded로 보내야 사전 요청 없이 통과한다
+    req=fetch(FORM_ENDPOINT,{method:"POST",body:new URLSearchParams(fd)}).then(function(r){return r.json();}).then(function(j){return !!j.ok;});
+  }else{
+    var data=Object.fromEntries(fd.entries());
+    data.access_key=FALLBACK_KEY;data.subject="[마인드 브레스 컴퍼니] 교육 문의가 접수되었습니다";data.from_name="마인드 브레스 컴퍼니 홈페이지";
+    req=fetch(FALLBACK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){return r.ok&&j.success!==false;});});
+  }
+  req.then(function(ok){if(ok){f.reset();m.textContent="접수되었습니다. 확인 후 이메일로 회신드립니다.";}else{m.textContent="전송이 안 됐습니다. 이메일로 보내 주세요.";}})
   .catch(function(){m.textContent="전송이 안 됐습니다. 이메일로 보내 주세요.";})
   .finally(function(){s.disabled=false;});
 });})();
