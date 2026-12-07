@@ -124,7 +124,11 @@
       <p class="muted">인요가 지도자 과정 60시간 수료 · 내면소통명상 지도자 과정 수료 · 한국의학스포츠협회(KASM) 정회원 · 2021년부터 기업·기관 멘탈케어 교육, 2026년 한 해 16개 기업·기관</p>
       <a class="btn ghost" href="about.html#coach">강사 소개와 출강 이력</a>
     </div>
-    <figure class="figure"><img src="img/coach-class.jpg" alt="강의실을 가득 채운 참가자들 앞에서 강사 박윤아가 회복탄력성 교육을 진행하는 모습" width="541" height="676" loading="lazy"></figure>
+    <figure class="figure slides" id="coach-slides" aria-label="강의 현장 사진">
+      <img src="img/coach-class.jpg" alt="강의실을 가득 채운 참가자들 앞에서 강사 박윤아가 회복탄력성 교육을 진행하는 모습" width="900" height="676" loading="lazy" class="on">
+      <img src="img/coach-mic.jpg" alt="네이비 재킷을 입은 강사 박윤아가 교육장 앞에서 마이크를 들고 강의하는 모습" width="900" height="1200" loading="lazy" style="object-position:center 30%">
+      <div class="dots" role="tablist"><button type="button" aria-label="사진 1" aria-selected="true"></button><button type="button" aria-label="사진 2" aria-selected="false"></button></div>
+    </figure>
   </div>
 </section>
 
@@ -168,6 +172,14 @@
 
 <script>
 (function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+</script>
+<script>
+(function(){var f=document.getElementById("coach-slides");if(!f)return;var imgs=f.querySelectorAll("img"),dots=f.querySelectorAll(".dots button"),i=0,t;
+function go(n){imgs[i].classList.remove("on");dots[i].setAttribute("aria-selected","false");i=(n+imgs.length)%imgs.length;imgs[i].classList.add("on");dots[i].setAttribute("aria-selected","true");}
+function start(){stop();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;t=setInterval(function(){go(i+1)},4500);}
+function stop(){if(t)clearInterval(t);t=null;}
+dots.forEach(function(d,n){d.addEventListener("click",function(){go(n);start();});});
+f.addEventListener("mouseenter",stop);f.addEventListener("mouseleave",start);start();})();
 </script>
 <script src="instagram.js" defer></script>
 </body>

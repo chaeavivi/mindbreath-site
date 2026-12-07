@@ -225,10 +225,18 @@ img{max-width:100%;display:block}
 .ig .ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .ig .ig-head h2{margin-bottom:0}
 .ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.ig-item{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--sand)}
+.ig-item{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
 .ig-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .ig-item:hover img{transform:scale(1.04)}
 .ig-item.is-video::after,.ig-item.is-album::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;background:rgba(255,255,255,.92);
   clip-path:polygon(22% 10%,22% 90%,88% 50%)}
 .ig-item.is-album::after{clip-path:none;border:2px solid #fff;background:transparent;box-shadow:3px -3px 0 0 #fff}
 @media (max-width:820px){.ig-grid{grid-template-columns:repeat(3,1fr);gap:6px}}
+
+/* 강사 소개 사진 슬라이드 (홈) */
+.figure.slides{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.figure.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.figure.slides img.on{opacity:1}
+.figure.slides .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.figure.slides .dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.figure.slides .dots button[aria-selected="true"]{background:#fff}
