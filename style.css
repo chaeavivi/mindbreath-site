@@ -23,8 +23,9 @@ img{max-width:100%;display:block}
 /* 헤더 */
 .site-header{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.brand{text-decoration:none;font-weight:600;letter-spacing:.14em;font-size:.86rem;white-space:nowrap}
-.brand small{display:block;letter-spacing:.02em;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:-2px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{display:block;height:40px;width:auto}
+
 .nav{display:flex;align-items:center;gap:26px;font-size:.95rem}
 .nav a{text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{border-color:var(--gold)}
