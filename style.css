@@ -240,3 +240,11 @@ img{max-width:100%;display:block}
 .figure.slides .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
 .figure.slides .dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
 .figure.slides .dots button[aria-selected="true"]{background:#fff}
+
+/* 접힌 목록 (소개 워크숍·수료) */
+details.more-list{margin-top:6px}
+details.more-list summary{cursor:pointer;color:var(--brown);font-size:.92rem;font-weight:600;list-style:none}
+details.more-list summary::before{content:"+ ";}
+details.more-list[open] summary::before{content:"- ";}
+details.more-list p{margin-top:8px}
+.clients a{color:var(--brown);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gold)}
