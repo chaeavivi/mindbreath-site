@@ -1,4 +1,4 @@
-# 마인드 브레스 컴퍼니 브랜드 사이트
+# 브랜드 사이트
 
 정적 HTML 3페이지. 서버 없이 GitHub Pages에 올립니다.
 
@@ -8,7 +8,7 @@
 - `cases.html` 사례, `class.html` 개인 클래스, `privacy.html` 개인정보처리방침
 - `column.html` 칼럼 목록, `column/*.html` 칼럼 본문, `img/column/` 칼럼 사진. 네이버 블로그 글(구글 드라이브 "블로그 글" 폴더, 2026-12-07 내려받음)을 브랜드 톤으로 다시 쓴 것. 생성 파이프라인(블로그 docx → columns/*.json → build-columns.js)은 세션 스크래치 폴더에 있었고 결과물만 커밋. 글을 고치려면 `column/<slug>.html`을 직접 편집하면 됩니다.
 - `style.css` 공통 스타일. 색과 글꼴 토큰은 맨 위 `:root`
-- `img/` 강사가 보낸 사진을 자르고 줄인 것. 원본은 구글 드라이브 "마인드브레스컴퍼니_자료"
+- `img/` 강사가 보낸 사진을 자르고 줄인 것. 원본은 구글 드라이브 자료 폴더
 
 ## 아직 비어 있는 것
 
@@ -34,7 +34,7 @@ npx -y serve -l 5510 .
 
 문의 폼은 `business.html` 맨 아래 스크립트의 `FORM_ENDPOINT`로 보냅니다.
 
-1. 구글 시트 "마인드브레스_문의접수"(드라이브 자료 폴더) → 확장 프로그램 → Apps Script
+1. 구글 시트 문의접수(드라이브 자료 폴더) → 확장 프로그램 → Apps Script
 2. `apps-script/Code.gs` 내용을 붙여 넣고 `NOTIFY_TO` 확인
 3. 배포 → 새 배포 → 웹 앱, 실행 사용자 "나", 액세스 "모든 사용자" → 권한 허용
 4. 웹 앱 URL을 `FORM_ENDPOINT`에 넣고 푸시
