@@ -48,6 +48,7 @@ img{max-width:100%;display:block}
 .btn:hover{background:var(--gold-deep);border-color:var(--gold-deep)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--sand)}
+.btn.sm{font-size:.9rem;padding:9px 18px;margin-top:6px}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
 /* 히어로 */
