@@ -244,8 +244,9 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.nav a{transition:none}}
 
 /* 인스타그램 피드 (홈) */
-.ig .ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.ig .ig-head h2{margin-bottom:0}
+.ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap;margin-bottom:36px}
+.ig-head .btn{margin-bottom:6px}
+.ig-head h2{margin-bottom:0}
 .ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .ig-item{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
 .ig-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
@@ -318,3 +319,47 @@ details.more-list p{margin-top:8px}
 .col-feature .col img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
 .col-feature .col h3{font-size:1.1rem;margin:6px 0 8px}
 .col-feature .col:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* 스크롤 모션 (motion.js) */
+.motion .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.motion .reveal.in{opacity:1;transform:none}
+
+/* 후기 가로 스크롤: 기본은 손으로 넘기는 가로 스크롤, 데스크톱에서 JS가 붙으면 섹션을 고정하고 세로 스크롤을 가로 이동으로 바꾼다 */
+.hscroll-track{display:flex;gap:24px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-inline:var(--gutter);
+  padding:10px max(var(--gutter),calc((100% - var(--max))/2 + var(--gutter))) 24px}
+.hscroll-track::-webkit-scrollbar{display:none}
+.hscroll-track .review{flex:0 0 min(78vw,380px);scroll-snap-align:start;border-top:0;padding:30px 30px 26px;border-radius:20px;background:var(--paper);display:flex;flex-direction:column;
+  box-shadow:9px 9px 22px rgba(110,83,36,.13),-9px -9px 22px rgba(255,255,255,.8)}
+.hscroll-track .review::before{content:"\201C";display:block;font-size:3rem;line-height:.8;height:.6em;color:var(--gold);font-weight:600}
+.hscroll-track .review q{quotes:none;flex:1;font-size:1.02rem}
+.hscroll-track .review cite{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+[data-hscroll].js{padding-block:0}
+[data-hscroll].js .hscroll-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:68px;overflow:hidden}
+[data-hscroll].js .hscroll-pin .wrap{width:100%}
+[data-hscroll].js .hscroll-track{overflow:visible;width:max-content;min-width:100%;scroll-snap-type:none;will-change:transform}
+[data-hscroll].js .hscroll-track .review{flex-basis:380px}
+@media (max-width:820px){:root{--gutter:22px}.hscroll-track{gap:16px;padding-bottom:22px}.hscroll-track .review{flex-basis:min(80vw,380px);padding:26px 24px 24px}}
+
+/* 마커 하이라이트: mark.hl 이 화면에 들어오면 형광펜이 왼쪽에서 오른쪽으로 그어진다 */
+mark.hl{background-color:transparent;color:inherit;padding:0 .14em;margin:0 -.14em;border-radius:4px;
+  background-image:linear-gradient(100deg,rgba(217,169,42,0) 0%,var(--gold) 3%,var(--gold) 96%,rgba(217,169,42,0) 100%);
+  background-repeat:no-repeat;background-size:0% 88%;background-position:0 58%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size .9s cubic-bezier(.2,.7,.2,1),color .35s ease .5s}
+mark.hl.in{background-size:100% 88%;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 88%;color:var(--ink);transition:none}}
+
+/* 문단 양쪽 정렬 (PC·모바일 공통). 한국어는 어절 단위 줄바꿈(keep-all)으로 두면 단어 사이가 벌어져서,
+   양쪽 정렬하는 문단만 글자 단위로 줄을 바꾼다. 제목·버튼·짧은 라벨은 왼쪽 정렬 유지 */
+p:not(.clients),li,dd,.review q,.quotes li,.lead,.intro,.prose p{text-align:justify;word-break:normal;text-wrap:pretty;hyphens:none}
+.site-footer p,.nav,.btn-row,.stat span,.form-msg,.eyebrow,cite,figcaption,.hero p,.cta-band p,.col .soon,.article-nav a,.dots{text-align:left}
+.hero p,.cta-band p{word-break:keep-all}
+
+/* 히어로 스크롤 유도 화살표 */
+.hero .scroll-cue{position:absolute;left:50%;bottom:22px;z-index:2;width:44px;height:44px;margin-left:-22px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
+  animation:cue-bob 2.4s ease-in-out infinite;transition:opacity .4s ease,transform .4s ease}
+.hero .scroll-cue:hover{background:rgba(255,255,255,.14)}
+.hero .scroll-cue.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media (max-width:820px){.hero .wrap{padding-bottom:92px}.hero .scroll-cue{width:38px;height:38px;margin-left:-19px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){.hero .scroll-cue{animation:none}}
