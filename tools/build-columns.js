@@ -1,6 +1,7 @@
 // node build-columns.js  -> writes column pages, list page, images, sitemap into the site folder
 process.env.NODE_PATH="C:/Users/정민경/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules";require("module").Module._initPaths();
-const sharp=require("sharp"),fs=require("fs"),path=require("path");
+const sharp=require("sharp"),fs=require("fs"),path=require("path"),crypto=require("crypto");
+const ver=abs=>"?v="+crypto.createHash("md5").update(fs.readFileSync(abs)).digest("hex").slice(0,8); // 캐시 무효화: 파일 내용이 바뀌면 주소도 바뀜
 const SITE="C:/Users/정민경/Downloads/08_웹앱_코드/스킬/mindbreath-site";
 const BASE="https://mindbreathcompany.com";
 const CATS=["기업 멘탈케어","브레스리딩","인요가","강사 이야기"];
@@ -51,7 +52,7 @@ ${extra}</head>
 
 <main>
 `;}
-function foot(rel){return `</main>
+function foot(rel,scripts=""){return `</main>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -72,7 +73,7 @@ function foot(rel){return `</main>
 <script>
 (function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('nav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
 </script>
-</body>
+${scripts}</body>
 </html>
 `;}
 
@@ -84,10 +85,10 @@ function foot(rel){return `</main>
    const src=path.join("blog",c.n,"word/media",b.file);
    const out=`img/column/${c.slug}-${i}.jpg`;const abs=path.join(SITE,out);
    if(!fs.existsSync(abs)){await sharp(src).rotate().resize({width:1200,withoutEnlargement:true}).jpeg({quality:80,mozjpeg:true}).toFile(abs);}
-   const m=await sharp(abs).metadata();b.out=out;b.w=m.width;b.h=m.height;c.imgs.push(b);
+   const m=await sharp(abs).metadata();b.out=out;b.v=ver(abs);b.w=m.width;b.h=m.height;c.imgs.push(b);
    if(i===1){const t=`img/column/${c.slug}-t.jpg`;const tabs=path.join(SITE,t);
-     if(!fs.existsSync(tabs)) await sharp(src).rotate().resize(640,480,{fit:"cover",position:"attention"}).jpeg({quality:78,mozjpeg:true}).toFile(tabs);
-     c.thumb=t;}
+     if(!fs.existsSync(tabs)){const pos=b.thumbPos||c.thumbPos||"attention";await sharp(src).rotate().resize(640,480,{fit:"cover",position:pos}).jpeg({quality:78,mozjpeg:true}).toFile(tabs);}
+     c.thumb=t;c.thumbV=ver(tabs);}
   }
  }
  // 2) article pages
@@ -97,7 +98,7 @@ function foot(rel){return `</main>
   const ld={"@context":"https://schema.org","@type":"BlogPosting","headline":c.title,"description":c.summary,"image":og,"author":{"@type":"Person","name":"박윤아"},"publisher":{"@type":"Organization","name":"마인드 브레스 컴퍼니"},"mainEntityOfPage":url,"inLanguage":"ko"};
   let body="";
   for(const b of c.body){
-   if(b.type==="img") body+=`<figure class="figure"><img src="../${b.out}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:""}</figure>\n`;
+   if(b.type==="img") body+=`<figure class="figure"><img src="../${b.out}${b.v}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:""}</figure>\n`;
    else if(b.type==="h2") body+=`<h2>${esc(b.text)}</h2>\n`;
    else if(b.type==="p") body+=`<p>${esc(b.text)}</p>\n`;
    else if(b.type==="ul") body+=`<ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>\n`;
@@ -137,8 +138,8 @@ ${cta}
   fs.writeFileSync(path.join(SITE,"column",c.slug+".html"),html);
  }
  // 3) list page
- const items=cols.map(c=>`    <article class="col-item" data-cat="${esc(c.category)}">
-      <a class="thumb" href="column/${c.slug}.html" tabindex="-1" aria-hidden="true">${c.thumb?`<img src="${c.thumb}" alt="" width="640" height="480" loading="lazy">`:""}</a>
+ const items=cols.map(c=>`    <article class="col-item${c.thumb?"":" no-thumb"}" data-cat="${esc(c.category)}">
+${c.thumb?`      <a class="thumb" href="column/${c.slug}.html" tabindex="-1" aria-hidden="true"><img src="${c.thumb}${c.thumbV}" alt="" width="640" height="480" loading="lazy"></a>`:""}
       <div>
         <div class="cat">${esc(c.category)}</div>
         <h2><a href="column/${c.slug}.html">${esc(c.title)}</a></h2>
@@ -168,7 +169,8 @@ function apply(cat){tabs.forEach(function(t){t.setAttribute('aria-selected',t.da
 tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.dataset.cat);history.replaceState(null,'',t.dataset.cat?'#'+encodeURIComponent(t.dataset.cat):location.pathname);});});
 var h=decodeURIComponent(location.hash.slice(1));if(h&&[].some.call(tabs,function(t){return t.dataset.cat===h}))apply(h);})();
 </script>
-`+foot("");
+`+foot("",`<script src="motion.js" defer></script>
+`);
  fs.writeFileSync(path.join(SITE,"column.html"),list);
  // 4) sitemap
  const today=new Date().toISOString().slice(0,10);
@@ -183,7 +185,7 @@ var h=decodeURIComponent(location.hash.slice(1));if(h&&[].some.call(tabs,functio
       <a class="btn ghost" href="column.html">칼럼 ${cols.length}편 보기</a>
     </div>
     <div class="grid-3 col-feature">
-${feat.map(c=>`      <a class="col" href="column/${c.slug}.html">${c.thumb?`<img src="${c.thumb}" alt="" width="640" height="480" loading="lazy">`:""}<div class="cat">${esc(c.category)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></a>`).join("\n")}
+${feat.map(c=>`      <a class="col" href="column/${c.slug}.html">${c.thumb?`<img src="${c.thumb}${c.thumbV}" alt="" width="640" height="480" loading="lazy">`:""}<div class="cat">${esc(c.category)}</div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></a>`).join("\n")}
     </div>
   </div>
 </section>`);
