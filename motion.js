@@ -44,6 +44,20 @@
     window.addEventListener("scroll",hideCue,{passive:true});hideCue();
   }
 
+  /* 6. 연혁 타임라인: 표가 화면을 지나는 만큼 왼쪽 세로선이 황갈색으로 이어지고, 지나간 연도의 점이 켜진다 */
+  var tl=document.querySelector("[data-timeline]");
+  if(tl&&!reduce){
+    var rows=tl.querySelectorAll("tr"),tlRaf=0;
+    var tlTick=function(){
+      tlRaf=0;var r=tl.getBoundingClientRect(),y=window.innerHeight*.72;
+      var p=Math.min(1,Math.max(0,(y-r.top)/r.height));
+      tl.style.setProperty("--p",p.toFixed(3));
+      rows.forEach(function(row){row.classList.toggle("on",row.getBoundingClientRect().top+24<=y);});
+    };
+    window.addEventListener("scroll",function(){if(!tlRaf)tlRaf=requestAnimationFrame(tlTick);},{passive:true});
+    window.addEventListener("resize",tlTick);tlTick();
+  }
+
   /* 2. 스태킹 */
   var stacks=Array.prototype.slice.call(document.querySelectorAll(".stats[data-stack]"));
   watch(stacks,.35,null,function(s){s.classList.add("in");});
