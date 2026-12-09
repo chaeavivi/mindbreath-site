@@ -66,9 +66,34 @@
   var marks=Array.prototype.slice.call(document.querySelectorAll("mark.hl"));
   watch(marks,.6,null,function(m){m.classList.add("in");});
 
-  /* 3. 후기 자동 가로 스크롤: 카드를 한 벌 복제해 끝없이 천천히 왼쪽으로 흐른다. 마우스를 올리거나 손가락을 대면 멈춘다 */
+  /* 3-1. 후기, 모바일(820px 이하): 한 장씩 넘기는 슬라이드. 점·카운터·화살표를 붙이고 3초마다 자동으로 넘긴다.
+     손을 대거나 버튼을 누르면 멈췄다가 5초 뒤 다시 흐른다. 마지막 장 다음은 첫 장으로. reduced-motion이면 자동 넘김 없음 */
   var track=document.querySelector("[data-hscroll] .hscroll-track");
-  if(track&&!reduce){
+  var mobile=window.matchMedia("(max-width:820px)").matches;
+  if(track&&mobile){
+    var slides=Array.prototype.slice.call(track.children),N=slides.length,cur=0,timer=0,resume=0;
+    var nav=document.createElement("div");nav.className="hs-nav";
+    nav.innerHTML='<div class="hs-dots" aria-hidden="true">'+slides.map(function(){return "<i></i>";}).join("")+'</div><div class="hs-cnt"><b>1</b> / '+N+'</div><div class="hs-arrows"><button type="button" aria-label="이전 후기">←</button><button type="button" aria-label="다음 후기">→</button></div>';
+    track.parentNode.insertBefore(nav,track.nextSibling);
+    var dots=nav.querySelectorAll(".hs-dots i"),cnt=nav.querySelector(".hs-cnt b"),btns=nav.querySelectorAll("button");
+    function paint(){dots.forEach(function(d,i){d.classList.toggle("on",i===cur);});cnt.textContent=cur+1;}
+    function pad(){return parseFloat(getComputedStyle(track).paddingLeft)||0;}
+    function go(i,instant){cur=(i+N)%N;track.scrollTo({left:slides[cur].offsetLeft-pad(),behavior:instant?"auto":"smooth"});paint();}
+    function nearest(){var x=track.scrollLeft+pad(),best=0,bd=1e9;slides.forEach(function(sl,i){var d=Math.abs(sl.offsetLeft-x);if(d<bd){bd=d;best=i;}});return best;}
+    var sRaf=0;track.addEventListener("scroll",function(){if(sRaf)return;sRaf=requestAnimationFrame(function(){sRaf=0;var n=nearest();if(n!==cur){cur=n;paint();}});},{passive:true});
+    function start(){if(reduce)return;stop();timer=setInterval(function(){go(cur+1);},3000);}
+    function stop(){clearInterval(timer);timer=0;}
+    function hold(){stop();clearTimeout(resume);resume=setTimeout(start,5000);}
+    btns[0].addEventListener("click",function(){go(cur-1);hold();});
+    btns[1].addEventListener("click",function(){go(cur+1);hold();});
+    track.addEventListener("touchstart",hold,{passive:true});
+    track.addEventListener("pointerdown",hold,{passive:true});
+    document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+    paint();start();
+  }
+
+  /* 3-2. 후기, PC: 카드를 한 벌 복제해 끝없이 천천히 왼쪽으로 흐른다. 마우스를 올리거나 손가락을 대면 멈춘다 */
+  if(track&&!mobile&&!reduce){
     var cards=Array.prototype.slice.call(track.children);
     cards.forEach(function(c){var k=c.cloneNode(true);k.setAttribute("aria-hidden","true");track.appendChild(k);});
     track.classList.add("marquee");
