@@ -360,10 +360,12 @@ mark.hl.in{background-size:100% 88%;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){mark.hl{background-size:100% 88%;color:var(--ink);transition:none}}
 
 /* 문단 양쪽 정렬 (PC·모바일 공통). 한국어는 어절 단위 줄바꿈(keep-all)으로 두면 단어 사이가 벌어져서,
-   양쪽 정렬하는 문단만 글자 단위로 줄을 바꾼다. 제목·버튼·짧은 라벨은 왼쪽 정렬 유지 */
-p:not(.clients),li,dd,.review q,.quotes li,.lead,.intro,.prose p{text-align:justify;word-break:normal;text-wrap:pretty;hyphens:none}
-.site-footer p,.nav,.btn-row,.stat span,.form-msg,.eyebrow,cite,figcaption,.hero p,.cta-band p,.col .soon,.article-nav a,.dots,p.muted{text-align:left}
-.hero p,.cta-band p,p.muted{word-break:keep-all}
+   양쪽 정렬하는 문단만 글자 단위로 줄을 바꾼다. 제목·버튼·짧은 라벨은 왼쪽 정렬 유지.
+   양쪽 정렬 문단에는 text-wrap:pretty를 쓰지 않는다(사파리가 줄을 미리 끊어 단어 사이가 크게 벌어짐).
+   남는 폭은 단어 사이가 아니라 글자 사이에 고르게 나눈다(inter-character, 지원 브라우저만) */
+p:not(.clients),li,dd,.review q,.quotes li,.lead,.intro,.prose p{text-align:justify;text-justify:inter-character;word-break:normal;text-wrap:wrap;hyphens:none}
+.site-footer p,.nav,.btn-row,.stat span,.form-msg,.eyebrow,cite,figcaption,.hero p,.cta-band p,.col .soon,.article-nav a,.dots,p.muted{text-align:left;text-justify:auto}
+.hero p,.cta-band p,p.muted{word-break:keep-all;text-wrap:pretty}
 
 /* 히어로 스크롤 유도 화살표 */
 .hero .scroll-cue{position:absolute;left:50%;bottom:34px;z-index:2;width:44px;height:44px;margin-left:-22px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
