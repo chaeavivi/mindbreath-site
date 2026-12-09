@@ -99,7 +99,8 @@ img{max-width:100%;display:block}
 .stats[data-stack] .stat:nth-child(1){transform:translateX(calc(100% + 28px)) rotate(-4deg) scale(.96)}
 .stats[data-stack] .stat:nth-child(2){transform:translateY(14px) scale(.96)}
 .stats[data-stack] .stat:nth-child(3){transform:translateX(calc(-100% - 28px)) rotate(4deg) scale(.96)}
-.stats[data-stack].in .stat{opacity:1;transform:none}
+/* :nth-child(n)으로 우선순위를 올린다. 모바일용 nth-child 규칙이 뒤에 와서 펼침이 안 먹던 문제 */
+.stats[data-stack].in .stat:nth-child(n){opacity:1;transform:none}
 .stats[data-stack].in .stat:nth-child(2){transition-delay:.1s}
 .stats[data-stack].in .stat:nth-child(3){transition-delay:.2s}
 @media (max-width:760px){
